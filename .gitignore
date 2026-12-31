@@ -1,0 +1,21 @@
+# Archives et artefacts de compilation
+*.apk
+*.aab
+*.zip
+*.so
+*.jks
+*.keystore
+*.pem
+*.key
+*.log
+.env
+.env.*
+c411-firetv-build-*/
+source/
+build/
+.dart_tool/
+.gradle/
+android-toolchain/
+pub-cache/
+cargo/
+rustup/
