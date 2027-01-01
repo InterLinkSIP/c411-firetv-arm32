@@ -1,6 +1,6 @@
 # Compilation expérimentale (Debian x86_64)
 
-Ce dépôt contient des correctifs incrémentaux, pas un fork complet de l'application ni une chaîne de compilation officielle. Les scripts ont servi au développement local de la V5 ; la procédure ci-dessous rassemble les étapes de travail. La copie publique a été relue et normalisée mais **n'a pas encore été reconstruite de zéro** dans un environnement vierge. Les éventuels ajustements supplémentaires de dépendances Rust dans l'environnement historique doivent être documentés avant de prétendre à une reproduction intégrale.
+Ce dépôt contient des correctifs incrémentaux, pas un fork complet de l'application ni une chaîne de compilation officielle. Les scripts ont servi au développement local de la V10 ; la procédure ci-dessous rassemble les étapes de travail. La chaîne publique de préparation et de correctifs V1 à V10 a été rejouée sur une extraction neuve de l'archive : 87 fichiers de code comparés et le pilote final sont identiques à l'arbre de développement V10. Ce contrôle est limité au code source (des marqueurs locaux temporaires satisfaisaient les vérifications d'existence des APK historiques en mode `patch`) ; **aucun build complet de zéro n'a été reproduit** dans un environnement vierge. Les éventuels ajustements supplémentaires de dépendances Rust dans l'environnement historique doivent être documentés avant de prétendre à une reproduction intégrale.
 
 ## Base et environnement utilisés
 
@@ -46,11 +46,16 @@ bash ~/patch-c411-firetv-navigation-v2.sh build
 bash ~/patch-c411-firetv-navigation-v3.sh build
 bash ~/patch-c411-firetv-navigation-v4.sh build
 bash ~/patch-c411-firetv-navigation-v5.sh build
+bash ~/patch-c411-firetv-navigation-v6.sh build
+bash ~/patch-c411-firetv-navigation-v7.sh build
+bash ~/patch-c411-firetv-navigation-v8.sh build
+bash ~/patch-c411-firetv-navigation-v9.sh build
+bash ~/patch-c411-firetv-navigation-v10.sh build
 ```
 
 Modes disponibles : `patch` pour la transformation du code, `test` pour les tests ciblés (après préparation des dépendances), `build` pour les tests et la compilation/signature locale. Ne pas les appliquer dans le désordre. Chaque correctif sauvegarde les fichiers modifiés et vérifie les ancres textuelles. Si les ancres ne correspondent plus, arrêter et examiner les différences au lieu de forcer.
 
-Le build V5 produit `c411-beta-v0.36.0-firetv-nav5-armeabi-v7a.apk` dans le dossier de travail. Les scripts vérifient la présence, l'architecture ELF et l'inventaire des bibliothèques, les empreintes des bibliothèques crypto/link ainsi que la continuité du certificat local.
+Les scripts V7 et V8 acceptent uniquement les empreintes exactes des pilotes précédents, y compris celles dérivées des deux commentaires de licence ajoutés à la V1 publique. Les payloads des V7 à V10 restent vérifiés avant application. Le build V10 produit `c411-beta-v0.36.0-firetv-nav10-armeabi-v7a.apk` dans le dossier de travail. Les scripts vérifient la présence, l'architecture ELF et l'inventaire des bibliothèques, les empreintes des bibliothèques crypto/link ainsi que la continuité du certificat local.
 
 ## 3. Validation sur appareil de test
 
@@ -59,7 +64,7 @@ Utiliser ADB sur un appareil dont on est propriétaire, après avoir autorisé l
 ```bash
 adb devices
 adb shell getprop ro.product.cpu.abilist
-adb install -r "$HOME/c411-firetv-build-0360/c411-beta-v0.36.0-firetv-nav5-armeabi-v7a.apk"
+adb install -r "$HOME/c411-firetv-build-0360/c411-beta-v0.36.0-firetv-nav10-armeabi-v7a.apk"
 ```
 
 Une application officielle signée par une autre clé ne peut pas être mise à jour par cet APK de test ; une désinstallation effacerait potentiellement ses données. Ne pas la désinstaller automatiquement. Une fois les tests terminés, désactiver le débogage ADB si inutile.
