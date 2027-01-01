@@ -3,7 +3,8 @@
 ## Résultats observés
 
 - Matériel : Fire TV Stick 4K Max avec environnement Android ARM32.
-- V5 : 14 tests Flutter ciblés réussis, compilation release terminée, 15 bibliothèques ARM32 contrôlées, crypto/link identiques à la compilation initiale, signature locale vérifiée.
+- V10 : 29 tests Flutter ciblés réussis, compilation release terminée, 15 bibliothèques ARM32 contrôlées, crypto/link identiques à la compilation initiale, signature locale v3 vérifiée ; APK de 169,9 Mo.
+- Dernier retour sur télécommande réelle (1er janvier 2027) : aucun bug apparent en V10 après correction des régressions de navigation de la V9. Ce constat est limité à l'appareil et aux parcours testés.
 - Les tests automatisés couvrent notamment l'entrée/sortie du mode édition, le focus horizontal des cartes et actions, la sortie de grille, la sélection au D-pad et le mode outils du lecteur. Ils ne remplacent pas les tests sur la télécommande physique.
 
 ## Matrice de validation sur appareil
@@ -17,23 +18,25 @@ Utiliser des données fictives ou des médias librement licenciés (le projet am
 - [x] Le contour de focus est visible.
 - [x] L'appairage à un serveur et la lecture ont été réalisés avant la V5.
 - [x] En V5, le menu Transferts ne piège plus le focus dans les lignes et Communauté est accessible.
-- [ ] Toutes les actions de la barre supérieure, des deux côtés de la recherche, sont accessibles et activables.
+- [x] Accueil : focus initial sur le menu ; droite rejoint la première carte Reprendre lorsque présente, sans sauter en bas.
+- [x] Accès aux actions de la barre supérieure (Free, compteurs, cloche et compte) rétabli en V10.
+- [x] Transferts : le panneau de droite est accessible au D-pad et peut défiler ; retour permet de quitter le panneau.
 - [ ] Les boutons Réessayer/Déconnecter des bandeaux et Réessayer de la page d'erreur sont accessibles.
 - [ ] Tous les onglets Accueil (Exclusivités / Quoi de neuf) et leurs actions fonctionnent au D-pad.
 - [ ] Haut puis bas dans une longue grille maintient des affiches entières visibles lorsque la hauteur disponible le permet.
-- [ ] Le lecteur V5 permet d'afficher ses outils et d'atteindre chaque commande (pistes audio, sous-titres, vitesse, plein écran).
-- [ ] Lecture/pause, avance/recul, retour, reprise et fermeture du lecteur sont vérifiés en usage réel avec la V5.
+- [x] Lecteur : navigation entre les commandes, menu de sélection d'épisodes, focus visible et déplacement sans avance/recul involontaire.
+- [x] Retour masque les commandes puis ferme le lecteur ; ouverture du lecteur et indication de chargement (V9).
+- [ ] Vérifier exhaustivement les pistes audio, sous-titres, vitesse, plein écran et la lecture prolongée.
 - [ ] Les plugins peuvent démarrer dans un environnement ARM32 compatible et sécurisé.
 
-## Prochaine étape : V6 (non publiée)
+## Régression corrigée en V10
 
-1. Corriger l'accès aux boutons situés à gauche et à droite du champ de recherche sans ouvrir son clavier au simple focus.
-2. Rendre les actions des bandeaux d'erreur et des écrans d'état vide accessibles avec OK, quel que soit le focus courant.
-3. Vérifier le lecteur V5 sur l'appareil ; corriger uniquement les régressions reproduites.
-4. Ajouter des tests de parcours (barre supérieure, bandeau, sortie des listes et retour vers le rail).
+Les règles de parcours ne doivent pas dépendre de `FocusNode.debugLabel`, qui disparaît en release Flutter. Les identités de focus explicites rendent les cibles de l'accueil et de la barre supérieure accessibles même sans libellé de débogage. Les tests incluent ce cas.
+
+La V10 sert de référence pour la prochaine étape. Conserver les tests de navigation existants.
 
 ## Plugins : investigation distincte
 
-Un plugin installé et activé depuis le marketplace est resté « En veille » et son journal a indiqué `did not start`. Sa contribution à l'accueil n'était pas visible. Le moteur `c411-pluginhost` n'a pas été retrouvé dans l'inventaire de l'APK de test. Vérifier l'architecture de lancement des plugins, les dépendances et la compatibilité ARM32 avant toute modification. Ne pas contourner les permissions, le sandboxing ou les garanties d'isolation des plugins pour les faire démarrer.
+Un plugin installé et activé depuis le marketplace est resté « En veille » et son journal a indiqué `did not start`. Sa contribution à l'accueil n'était pas visible. Le moteur `c411-pluginhost` n'a pas été retrouvé dans l'inventaire de l'APK de test. Le code de référence embarque le moteur Rust Wasmtime dans un processus isolé et documente les chemins de distribution Windows, Linux et macOS. Android nécessite une investigation spécifique : architecture du runtime ARM32, empaquetage, résolution du chemin et confinement. Vérifier ces points avant toute modification. Ne pas contourner les permissions, le sandboxing ou les garanties d'isolation des plugins pour les faire démarrer.
 
 Pour un rapport de test, fournir le modèle, la version du système, la version du port, la séquence de touches et le résultat attendu/observé. Ne jamais joindre des mots de passe, codes d'appairage, adresses personnelles, clés privées, journaux de compte ou captures non expurgées.
