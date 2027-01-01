@@ -1,5 +1,37 @@
 # Journal de développement
 
+## 2027-01-01 — Navigation V10
+
+- Identités de focus explicites, utilisables en release sans `FocusNode.debugLabel`.
+- Depuis Accueil, droite donne priorité à la première carte Reprendre ; parcours explicite des actions de la barre supérieure.
+- 29 tests ciblés réussis, 15 bibliothèques ARM32 contrôlées, crypto/link inchangées, signature v3 vérifiée localement.
+- Dernier essai sur Fire TV : aucun bug apparent signalé. Les plugins restent à investiguer.
+
+## Navigation V9
+
+- Défilement du panneau de détails des transferts et gestion des retours du lecteur.
+- Ouverture immédiate du lecteur avec état de chargement en attendant le flux.
+- Tentative de correction du parcours Accueil et barre supérieure ; régressions subsistantes en release corrigées ensuite en V10.
+- 27 tests ciblés réussis.
+
+## Navigation V8
+
+- Focus initial sur Accueil et navigation vers le panneau de droite des transferts ; gestion du bouton retour Android.
+- Masquage des commandes du lecteur et rétablissement du focus à la fermeture.
+- 24 tests ciblés réussis.
+
+## Navigation V7
+
+- Parcours du menu de sélection d'épisodes et retour dans le lecteur.
+- Focus visible pour lecture/pause ; déplacement D-pad entre les commandes sans recherche temporelle involontaire.
+- 21 tests ciblés réussis.
+
+## Navigation V6
+
+- Cibles de focus pour les actions des bandeaux d'erreur et de la barre de recherche.
+- Retour vers Accueil, accès au panneau des transferts et aux premières actions des fiches ; améliorations des commandes vidéo.
+- Correctifs incrémentaux affinés après les essais matériels V7 à V10.
+
 ## 2026-12-31 — Navigation V5
 
 - Ajout de cibles de focus pour les sélecteurs segmentés et contrôles déclenchés habituellement au survol.
